@@ -1,7 +1,7 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-title>
-      Tab 3
+      Account
     </ion-title>
   </ion-toolbar>
 </ion-header>
@@ -9,9 +9,24 @@
 <ion-content [fullscreen]="true">
   <ion-header collapse="condense">
     <ion-toolbar>
-      <ion-title size="large">Tab 3</ion-title>
+      <ion-title size="large">Account</ion-title>
     </ion-toolbar>
   </ion-header>
 
-  <app-explore-container name="Tab 3 page"></app-explore-container>
+  <div *ngIf = "userEmail === undefined"> 
+    <ion-item>
+      You are not logged in
+    </ion-item>
+    <ion-button expand="block" color='secondary' (click)="login()">
+      Login
+    </ion-button>
+    <ion-button expand="block" color="secondary" fill="clear" (click)="signup()">Or Create an Account</ion-button>
+  </div> 
+
+  <div *ngIf="userEmail !== undefined">
+    <ion-item>
+      Hello {{userEmail}}
+    </ion-item>
+    <ion-button expand="block" color='secondary' (click)="logout()">Logout</ion-button>
+  </div>
 </ion-content>
